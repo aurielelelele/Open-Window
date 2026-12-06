@@ -1,10 +1,11 @@
-
+67
 <html lang="mn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Нээлттэй Цонх | Эрүүл мэндийн мэдээллийн платформ</title>
 <meta name="description" content="Нээлттэй Цонх - эрүүл мэндийн мэдээлэл, ашиглах заавар, жижиг судалгаа.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' rx='48' fill='%23000'/%3E%3Cg fill='none' stroke='%23e6e6e6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M74 56L35 72V176L74 186M166 56L205 72V176L166 186' stroke-width='11.5'/%3E%3Cpath d='M120 48V192M74 114H166' stroke-width='11'/%3E%3Crect x='74' y='48' width='92' height='144' rx='10' stroke-width='12'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #fbfbfd;
@@ -17,8 +18,9 @@
     --border: rgba(0,0,0,.08);
     --shadow: 0 10px 40px rgba(0,0,0,.08);
   }
-  @media (prefers-color-scheme: dark) {
+  @media all {
     :root {
+      color-scheme: dark;
       --bg: #000000;
       --surface: #1c1c1e;
       --alt: #111113;
@@ -164,6 +166,21 @@
   .reveal.show { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .orb { animation: none; } }
 
+  /* ===== Нээлттэй Цонх лого ===== */
+  .open-window-btn { display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; padding: 0; cursor: pointer; color: #e6e6e6; }
+  .open-window-svg { overflow: visible; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .open-window-svg .shutter-left { transform-box: view-box; transform-origin: 74px 120px; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease; }
+  .open-window-svg .shutter-right { transform-box: view-box; transform-origin: 166px 120px; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease; }
+  .open-window-svg .window-glow { opacity: 0.35; transform-origin: 120px 120px; transform: scale(0.92); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .open-window-btn:not(.is-open) .shutter-left { transform: perspective(420px) rotateY(76deg) scaleX(0.35); opacity: 0.85; }
+  .open-window-btn:not(.is-open) .shutter-right { transform: perspective(420px) rotateY(-76deg) scaleX(0.35); opacity: 0.85; }
+  .open-window-btn:not(.is-open) .window-glow { opacity: 0; transform: scale(0.85); }
+  .open-window-btn.is-open .shutter-left { transform: perspective(420px) rotateY(-28deg) translateX(-2px); }
+  .open-window-btn.is-open .shutter-right { transform: perspective(420px) rotateY(28deg) translateX(2px); }
+  .open-window-btn.is-open .window-glow { opacity: 1; transform: scale(1.08); }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .brand .open-window-svg { width: 34px; height: 34px; }
+  .hero .open-window-btn { margin-top: 48px; }
   .vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 44px; }
   .vitem iframe, .vthumb { width: 100%; aspect-ratio: 16/9; border: 0; display: block; border-radius: 22px; box-shadow: var(--shadow); background: #000; }
   .vthumb { position: relative; padding: 0; overflow: hidden; cursor: pointer; transition: transform .3s; }
@@ -232,6 +249,7 @@
     .emergency { padding: 26px; }
   }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -239,7 +257,25 @@
 <a class="skip" href="#top">Үндсэн агуулга руу шилжих</a>
 <header>
   <nav class="wrap">
-    <a class="brand" href="#top">🪟 Нээлттэй Цонх</a>
+    <a class="brand" href="#top" aria-label="Нээлттэй Цонх - нүүр">
+      <span class="open-window-btn is-open" aria-hidden="true">
+        <svg class="open-window-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="windowGlowNav" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect class="window-glow" x="64" y="38" width="112" height="164" rx="16" fill="url(#windowGlowNav)" />
+          <g class="shutter-left"><path d="M74 56 L35 72 V176 L74 186" stroke="currentColor" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <g class="shutter-right"><path d="M166 56 L205 72 V176 L166 186" stroke="currentColor" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <line x1="120" y1="48" x2="120" y2="192" stroke="currentColor" stroke-width="11" stroke-linecap="round" />
+          <line x1="74" y1="114" x2="166" y2="114" stroke="currentColor" stroke-width="11" stroke-linecap="round" />
+          <rect x="74" y="48" width="92" height="144" rx="10" stroke="currentColor" stroke-width="12" stroke-linejoin="round" />
+        </svg>
+      </span>
+      Нээлттэй Цонх
+    </a>
     <button id="menu" aria-label="Цэс">☰</button>
     <div class="links" id="links">
       <a href="#about">Танилцуулга</a>
@@ -327,7 +363,7 @@
       <div class="center reveal">
         <p class="eyebrow">Жижиг судалгаа</p>
         <h2>Таны өдөр<br>хэр байна?</h2>
-        <p class="lead">Дөрвөн богино асуулт. Хариулт нэргүй бөгөөд зөвхөн таны төхөөрөмж дээр хадгалагдана.</p>
+        <p class="lead">Дөрвөн богино асуулт. Хариулт нэргүй бөгөөд нэр, утасны дугаар цуглуулахгүй.</p>
       </div>
 
       <form class="survey reveal" id="survey-form">
@@ -364,10 +400,23 @@
             <label><input type="radio" name="delay" value="Ихэвчлэн"><span>Ихэвчлэн</span></label>
           </div>
         </fieldset>
-        <button type="submit" class="pill">Илгээх</button>
+        <fieldset>
+          <legend>5. Таны насны ангилал?</legend>
+          <div class="opts">
+            <label><input type="radio" name="age" value="under_18" required><span>18-аас доош</span></label>
+            <label><input type="radio" name="age" value="18-24"><span>18–24</span></label>
+            <label><input type="radio" name="age" value="25-34"><span>25–34</span></label>
+            <label><input type="radio" name="age" value="35-44"><span>35–44</span></label>
+            <label><input type="radio" name="age" value="45-59"><span>45–59</span></label>
+            <label><input type="radio" name="age" value="60+"><span>60+</span></label>
+          </div>
+        </fieldset>
+        <button type="submit" class="pill" id="submit-btn">Илгээх</button>
+        <p class="note" id="status" role="status" style="grid-column:1/-1"></p>
 
         <div class="result" id="result" aria-live="polite">
-          <h3>Баярлалаа! Энэ төхөөрөмж дээрх дүн:</h3>
+          <h3 id="res-title">Баярлалаа!</h3>
+          <p class="note" id="score" style="margin:0 0 14px"></p>
           <div id="bars"></div>
           <div class="tip" id="tip"></div>
           <p class="note">Энэ судалгаа оношлогоо биш, зөвхөн мэдээллийн зорилготой. Санаа зовоосон шинж тэмдэг байвал эмчид хандаарай.</p>
@@ -469,6 +518,14 @@
     vgrid.appendChild(item);
   });
 
+  /* ===== Лого: дарахад цонх нээгдэж/хаагдана ===== */
+  document.querySelectorAll('button.open-window-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const isOpen = btn.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+    });
+  });
+
   /* ===== Цэс ===== */
   const links = document.getElementById('links');
   document.getElementById('menu').addEventListener('click', () => links.classList.toggle('open'));
@@ -534,20 +591,97 @@
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
   function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
 
-  document.getElementById('survey-form').addEventListener('submit', e => {
+  /* ===== Supabase тохиргоо ===== */
+  // Supabase > Project Settings > API хэсгээс авна. (anon key нь нийтэд ил байхаар зохиогдсон түлхүүр)
+  const SUPABASE_URL = 'ТАНЫ_PROJECT_URL';       // жишээ: https://abcd1234.supabase.co
+  const SUPABASE_ANON_KEY = 'ТАНЫ_ANON_KEY';
+  const SURVEY_ID = 1;
+
+  const sb = (window.supabase && SUPABASE_URL.startsWith('https://'))
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null; // тохируулаагүй бол энэ төхөөрөмж дээр туршилтын горимоор ажиллана
+
+  // Нийт оноо (0–8): өдөр тутмын хэвшлийн ерөнхий үзүүлэлт, оношлогоо биш
+  const SCORE = {
+    sleep: { 'Хоёр хүртэл': 0, '5-6 цаг': 1, '7-8 цаг': 2, '9+ цаг': 1 },
+    stress: { 'Бага': 2, 'Дунд': 1, 'Өндөр': 0 },
+    move: { '0-1 өдөр': 0, '2-3 өдөр': 1, '4+ өдөр': 2 },
+    delay: { 'Үгүй': 2, 'Заримдаа': 1, 'Ихэвчлэн': 0 }
+  };
+  const calcScore = a => Object.keys(SCORE).reduce((s, q) => s + (SCORE[q][a[q]] || 0), 0);
+
+  async function submitSurvey(ageGroup, answersObject, score) {
+    const { error } = await sb.from('responses').insert([{
+      survey_id: SURVEY_ID,
+      age_group: ageGroup,
+      answers: answersObject,
+      total_score: score
+    }]);
+    if (error) throw error;
+  }
+
+  async function fetchStats() {
+    const { data, error } = await sb.rpc('survey_summary', { p_survey_id: SURVEY_ID });
+    if (error) throw error;
+    return { total: data.total, counts: { sleep: data.sleep, stress: data.stress, move: data.move, delay: data.delay } };
+  }
+
+  function localStats() {
+    const all = load();
+    const counts = {};
+    Object.keys(ORDER).forEach(q => {
+      counts[q] = {};
+      all.forEach(a => { counts[q][a[q]] = (counts[q][a[q]] || 0) + 1; });
+    });
+    return { total: all.length, counts };
+  }
+
+  document.getElementById('survey-form').addEventListener('submit', async e => {
     e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    const status = document.getElementById('status');
     const f = new FormData(e.target);
-    const answer = { sleep: f.get('sleep'), stress: f.get('stress'), move: f.get('move'), delay: f.get('delay') };
-    const all = load(); all.push(answer); save(all);
-    render(all, answer);
+    const answers = { sleep: f.get('sleep'), stress: f.get('stress'), move: f.get('move'), delay: f.get('delay') };
+    const score = calcScore(answers);
+
+    btn.disabled = true;
+    status.textContent = 'Илгээж байна…';
+    let stats = null;
+
+    if (sb) {
+      try {
+        await submitSurvey(f.get('age'), answers, score);
+      } catch (err) {
+        console.error('Алдаа гарлаа:', err);
+        status.textContent = 'Илгээж чадсангүй. Интернэт холболтоо шалгаад дахин оролдоно уу.';
+        btn.disabled = false;
+        return;
+      }
+      try { stats = await fetchStats(); } catch (err) { console.error(err); }
+      status.textContent = stats ? '' : 'Хариулт хадгалагдлаа. Нэгтгэсэн дүнг одоохондоо ачаалж чадсангүй.';
+    } else {
+      const all = load(); all.push(answers); save(all);
+      stats = localStats();
+      status.textContent = 'Туршилтын горим: өгөгдлийн сан холбогдоогүй тул хариулт зөвхөн энэ төхөөрөмжид хадгалагдлаа.';
+    }
+
+    document.getElementById('score').textContent = 'Таны хэвшлийн оноо: ' + score + ' / 8';
+    if (stats) {
+      document.getElementById('res-title').textContent = 'Баярлалаа! Нийт ' + stats.total + ' хариултын дүнтэй харьцуулбал:';
+      render(stats, answers);
+    } else {
+      document.getElementById('res-title').textContent = 'Судалгаанд оролцсонд баярлалаа!';
+      document.getElementById('bars').innerHTML = '';
+      document.getElementById('result').classList.add('show');
+    }
   });
 
-  function render(all, mine) {
+  function render(stats, mine) {
     const bars = document.getElementById('bars');
     bars.innerHTML = '';
     Object.keys(ORDER).forEach(q => {
-      const counts = ORDER[q].map(o => all.filter(a => a[q] === o).length);
-      const total = all.length || 1;
+      const counts = ORDER[q].map(o => (stats.counts[q] && stats.counts[q][o]) || 0);
+      const total = stats.total || 1;
       const topIdx = ORDER[q].indexOf(mine[q]);
       const pct = Math.round(counts[topIdx] / total * 100);
       const d = document.createElement('div');
