@@ -1,4 +1,4 @@
-67
+<!DOCTYPE html>
 <html lang="mn">
 <head>
 <meta charset="UTF-8">
@@ -167,7 +167,7 @@
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .orb { animation: none; } }
 
   /* ===== Нээлттэй Цонх лого ===== */
-  .open-window-btn { display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; padding: 0; cursor: pointer; color: #e6e6e6; }
+  .open-window-btn { display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; padding: 0; cursor: pointer; color: var(--text); }
   .open-window-svg { overflow: visible; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
   .open-window-svg .shutter-left { transform-box: view-box; transform-origin: 74px 120px; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease; }
   .open-window-svg .shutter-right { transform-box: view-box; transform-origin: 166px 120px; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease; }
@@ -188,6 +188,56 @@
   .brand:hover .open-window-btn:not(.is-open) .shutter-left { transform: perspective(420px) rotateY(58deg) scaleX(.55); }
   .brand:hover .open-window-btn:not(.is-open) .shutter-right { transform: perspective(420px) rotateY(-58deg) scaleX(.55); }
   .hero .open-window-btn { margin-top: 48px; }
+  /* ===== Загвар: гэгээтэй / өнгө ялгах (харанхуй нь үндсэн) ===== */
+  html[data-theme="light"] {
+    color-scheme: light;
+    --bg: #fbfbfd; --surface: #ffffff; --alt: #f5f5f7; --text: #1d1d1f; --muted: #5c5c61;
+    --accent: #0066cc; --accent-2: #30b0c7; --border: rgba(0,0,0,.1); --shadow: 0 10px 40px rgba(0,0,0,.08);
+  }
+  /* Өнгө ялгах бэрхшээлтэй хүмүүст: Okabe–Ito палитр, өндөр контраст, өнгөнөөс гадна зураас/тэмдэг ашиглана */
+  html[data-theme="cb"] {
+    --accent: #56b4e9; --accent-2: #e69f00; --text: #ffffff; --muted: #d4d4d4;
+    --alt: #0a0a0a; --surface: #151515; --border: rgba(255,255,255,.4);
+  }
+  html[data-theme="cb"] a:not(.pill):not(.call):not(.brand):not(.skip) { text-decoration: underline; text-underline-offset: 3px; }
+  html[data-theme="cb"] .pill:not(.ghost), html[data-theme="cb"] .step::before,
+  html[data-theme="cb"] .opts input:checked + span { color: #000; }
+  html[data-theme="cb"] .emergency { background: #d55e00; }
+  html[data-theme="cb"] .emergency a.call { color: #000; }
+  html[data-theme="cb"] .fill { background: var(--accent); }
+  html[data-theme="cb"] .track { border: 1px solid var(--border); }
+  .opts input:checked + span::before { content: "✓ "; }
+
+  /* ===== Хандалтын самбар ===== */
+  .nav-tools { display: flex; align-items: center; gap: 6px; }
+  #a11y-btn {
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: transparent;
+    color: var(--text); font: inherit; font-weight: 600; font-size: .85rem; cursor: pointer; transition: background .2s;
+  }
+  #a11y-btn:hover, #a11y-btn[aria-expanded="true"] { background: var(--alt); }
+  .a11y-panel {
+    position: absolute; right: 22px; top: calc(100% + 8px); width: min(330px, calc(100vw - 32px)); z-index: 70;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px; box-shadow: var(--shadow);
+  }
+  .a11y-panel[hidden] { display: none; }
+  .a11y-panel h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 20px; }
+  .seg button, .sizebar button {
+    border: 1px solid var(--border); background: var(--alt); color: var(--text); border-radius: 12px; padding: 10px 6px;
+    font: inherit; font-size: .85rem; cursor: pointer; transition: all .2s; line-height: 1.25;
+  }
+  .seg button span { display: block; font-size: 1.3rem; margin-bottom: 2px; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  html[data-theme="cb"] .seg button[aria-pressed="true"] { color: #000; }
+  .seg button[aria-pressed="true"]::after { content: " ✓"; }
+  .sizebar { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .sizebar output { min-width: 56px; text-align: center; font-weight: 600; }
+  .sizebar button { font-size: 1rem; }
+  .sizebar button:disabled { opacity: .4; cursor: not-allowed; }
+  .a11y-panel .reset { width: 100%; background: none; border: 0; color: var(--accent); font: inherit; font-size: .9rem; cursor: pointer; padding: 6px; }
+  .a11y-panel .tiny { color: var(--muted); font-size: .8rem; margin-bottom: 8px; }
+  @media (min-width: 1024px) { #a11y-btn { width: 42px; height: 42px; font-size: .95rem; margin-left: 20px; } .a11y-panel { right: 40px; } }
+
   .vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 44px; }
   .vitem iframe, .vthumb { width: 100%; aspect-ratio: 16/9; border: 0; display: block; border-radius: 22px; box-shadow: var(--shadow); background: #000; }
   .vthumb { position: relative; padding: 0; overflow: hidden; cursor: pointer; transition: transform .3s; }
@@ -259,6 +309,15 @@
     .emergency { padding: 26px; }
   }
 </style>
+<script>
+  /* Хадгалсан загвар, үсгийн хэмжээг хуудас зурагдахаас өмнө хэрэглэнэ (гялсхийхээс сэргийлнэ) */
+  try {
+    var t = localStorage.getItem('nt_theme');
+    if (t === 'light' || t === 'cb') document.documentElement.setAttribute('data-theme', t);
+    var s = parseInt(localStorage.getItem('nt_size'), 10);
+    if (s >= 80 && s <= 160) document.documentElement.style.fontSize = s + '%';
+  } catch (e) {}
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -286,7 +345,6 @@
       </span>
       Нээлттэй Цонх
     </a>
-    <button id="menu" aria-label="Цэс">☰</button>
     <div class="links" id="links">
       <a href="#about">Танилцуулга</a>
       <a href="#guide">Ашиглах заавар</a>
@@ -294,7 +352,27 @@
       <a href="#survey">Судалгаа</a>
       <a href="#resources">Холбоос</a>
     </div>
+    <div class="nav-tools">
+      <button type="button" id="a11y-btn" aria-label="Харагдах байдал ба хандалтын тохиргоо" aria-expanded="false" aria-controls="a11y-panel" title="Харагдах байдал">Aa</button>
+      <button id="menu" aria-label="Цэс">☰</button>
+    </div>
   </nav>
+  <div class="a11y-panel" id="a11y-panel" role="group" aria-label="Харагдах байдлын тохиргоо" hidden>
+    <h3>Загвар</h3>
+    <div class="seg" id="theme-seg">
+      <button type="button" data-theme-opt="dark" aria-pressed="true"><span>🌙</span>Харанхуй</button>
+      <button type="button" data-theme-opt="light" aria-pressed="false"><span>☀️</span>Гэгээтэй</button>
+      <button type="button" data-theme-opt="cb" aria-pressed="false"><span>👁</span>Өнгө ялгах</button>
+    </div>
+    <h3>Үсгийн хэмжээ</h3>
+    <div class="sizebar">
+      <button type="button" id="size-dec" aria-label="Үсгийг жижигрүүлэх">A−</button>
+      <output id="size-val" aria-live="polite">100%</output>
+      <button type="button" id="size-inc" aria-label="Үсгийг томруулах">A+</button>
+    </div>
+    <p class="tiny">"Өнгө ялгах" горим нь өнгө ялгахад бэрхшээлтэй хүмүүст зориулсан палитр, өндөр контраст, холбоос дор зураас, сонгосон хариултад ✓ тэмдэг ашиглана.</p>
+    <button type="button" class="reset" id="a11y-reset">Анхны тохиргоо руу буцаах</button>
+  </div>
 </header>
 
 <main id="top">
@@ -535,6 +613,56 @@
       btn.setAttribute('aria-expanded', String(isOpen));
     });
   });
+
+  /* ===== Харагдах байдал: загвар, үсгийн хэмжээ ===== */
+  (function () {
+    const root = document.documentElement;
+    const THEMES = ['dark', 'light', 'cb'];
+    const MIN = 80, MAX = 150, STEP = 10;
+    const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+
+    let theme = get('nt_theme');
+    if (!THEMES.includes(theme)) theme = 'dark';
+    let size = parseInt(get('nt_size'), 10);
+    if (!(size >= MIN && size <= MAX)) size = 100;
+
+    const btn = document.getElementById('a11y-btn');
+    const panel = document.getElementById('a11y-panel');
+    const dec = document.getElementById('size-dec');
+    const inc = document.getElementById('size-inc');
+    const val = document.getElementById('size-val');
+
+    function apply() {
+      root.setAttribute('data-theme', theme);
+      root.style.fontSize = size + '%';
+      document.querySelectorAll('[data-theme-opt]').forEach(b =>
+        b.setAttribute('aria-pressed', String(b.dataset.themeOpt === theme)));
+      val.textContent = size + '%';
+      dec.disabled = size <= MIN;
+      inc.disabled = size >= MAX;
+      set('nt_theme', theme);
+      set('nt_size', String(size));
+    }
+
+    document.querySelectorAll('[data-theme-opt]').forEach(b =>
+      b.addEventListener('click', () => { theme = b.dataset.themeOpt; apply(); }));
+    dec.addEventListener('click', () => { size = Math.max(MIN, size - STEP); apply(); });
+    inc.addEventListener('click', () => { size = Math.min(MAX, size + STEP); apply(); });
+    document.getElementById('a11y-reset').addEventListener('click', () => { theme = 'dark'; size = 100; apply(); });
+
+    function toggle(open) {
+      const show = open === undefined ? panel.hidden : open;
+      panel.hidden = !show;
+      btn.setAttribute('aria-expanded', String(show));
+    }
+    btn.addEventListener('click', e => { e.stopPropagation(); toggle(); });
+    panel.addEventListener('click', e => e.stopPropagation());
+    document.addEventListener('click', () => toggle(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { toggle(false); btn.focus(); } });
+
+    apply();
+  })();
 
   /* Дээд цэсний лого: хулганаар заахад цонх өргөн нээгдэнэ, дарахад хаагдана/нээгдэнэ */
   const brand = document.querySelector('.brand');
