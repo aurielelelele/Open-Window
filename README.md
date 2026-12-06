@@ -1,227 +1,574 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Portfolio</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нээлттэй Цонх | Эрүүл мэндийн мэдээллийн платформ</title>
+<meta name="description" content="Нээлттэй Цонх - эрүүл мэндийн мэдээлэл, ашиглах заавар, жижиг судалгаа.">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-    scroll-behavior: smooth;
-}
-
-body {
-    background: #0b0b0b;
-    color: white;
-}
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    padding: 25px 8%;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    background: #0b0b0b;
-    z-index: 10;
-}
-
-.logo {
-    font-size: 24px;
-    font-weight: bold;
-}
-
-nav a {
-    color: #aaa;
-    text-decoration: none;
-    margin-left: 25px;
-}
-
-nav a:hover {
-    color: white;
-}
-
-.hero {
-    min-height: 85vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 80px 12%;
-}
-
-.hero p {
-    color: #999;
-    margin-bottom: 20px;
-}
-
-.hero h1 {
-    font-size: clamp(45px, 8vw, 85px);
-    line-height: 1.1;
-    margin-bottom: 25px;
-}
-
-.hero span {
-    color: #888;
-}
-
-.btn {
-    display: inline-block;
-    width: fit-content;
-    padding: 14px 25px;
-    border: 1px solid white;
-    color: white;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    background: white;
-    color: black;
-}
-
-section {
-    padding: 90px 12%;
-}
-
-.section-title {
-    font-size: 35px;
-    margin-bottom: 35px;
-}
-
-.about {
-    color: #aaa;
-    line-height: 1.8;
-    max-width: 650px;
-}
-
-.projects {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 20px;
-}
-
-.project {
-    background: #161616;
-    padding: 30px;
-    border: 1px solid #292929;
-    transition: 0.3s;
-}
-
-.project:hover {
-    transform: translateY(-8px);
-    border-color: #888;
-}
-
-.project h3 {
-    margin-bottom: 15px;
-}
-
-.project p {
-    color: #999;
-    line-height: 1.6;
-}
-
-.contact p {
-    color: #aaa;
-    margin-bottom: 25px;
-}
-
-footer {
-    padding: 30px;
-    text-align: center;
-    color: #666;
-    border-top: 1px solid #222;
-}
-
-@media(max-width: 600px) {
-    nav {
-        padding: 20px 5%;
+  :root {
+    --bg: #fbfbfd;
+    --surface: #ffffff;
+    --alt: #f5f5f7;
+    --text: #1d1d1f;
+    --muted: #6e6e73;
+    --accent: #0071e3;
+    --accent-2: #30b0c7;
+    --border: rgba(0,0,0,.08);
+    --shadow: 0 10px 40px rgba(0,0,0,.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --alt: #111113;
+      --text: #f5f5f7;
+      --muted: #a1a1a6;
+      --accent: #2997ff;
+      --accent-2: #64d2ff;
+      --border: rgba(255,255,255,.12);
+      --shadow: 0 10px 40px rgba(0,0,0,.5);
     }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text);
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+  section { padding: 96px 0; }
+  .alt { background: var(--alt); }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: .95rem; margin-bottom: 8px; }
+  h2 { font-size: clamp(1.9rem, 5vw, 3rem); letter-spacing: -.02em; line-height: 1.1; margin-bottom: 14px; }
+  .lead { color: var(--muted); font-size: clamp(1.05rem, 2.4vw, 1.3rem); max-width: 640px; }
+  .center { text-align: center; }
+  .center .lead { margin: 0 auto; }
 
-    nav a {
-        margin-left: 10px;
-        font-size: 12px;
-    }
+  /* Nav */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav { height: 52px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-weight: 600; color: var(--text); letter-spacing: -.01em; }
+  .links { display: flex; gap: 22px; }
+  .links a { color: var(--muted); font-size: .85rem; transition: color .2s; }
+  .links a:hover { color: var(--text); }
+  #menu { display: none; background: none; border: 0; color: var(--text); font-size: 1.3rem; cursor: pointer; }
 
-    section {
-        padding: 65px 7%;
-    }
+  /* Hero */
+  .hero { padding: 120px 0 90px; text-align: center; }
+  .hero h1 {
+    font-size: clamp(2.8rem, 9vw, 5.5rem); letter-spacing: -.035em; line-height: 1.03; font-weight: 700;
+    background: linear-gradient(135deg, var(--text) 30%, var(--accent) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 18px;
+  }
+  .hero .lead { margin: 0 auto 30px; }
+  .pill {
+    display: inline-block; padding: 12px 26px; border-radius: 980px; font-size: 1.02rem;
+    background: var(--accent); color: #fff; transition: transform .2s, filter .2s;
+  }
+  .pill:hover { transform: scale(1.03); filter: brightness(1.08); }
+  .pill.ghost { background: transparent; color: var(--accent); margin-left: 8px; }
+  .orb {
+    width: 240px; height: 240px; margin: 56px auto 0; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff, var(--accent-2) 35%, var(--accent) 80%);
+    box-shadow: 0 30px 80px color-mix(in srgb, var(--accent) 40%, transparent);
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float { 50% { transform: translateY(-14px); } }
 
-    .hero {
-        padding: 60px 7%;
-    }
-}
+  /* Cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 44px; }
+  .card {
+    background: var(--surface); border-radius: 24px; padding: 30px; box-shadow: var(--shadow);
+    transition: transform .3s; border: 1px solid var(--border);
+  }
+  .card:hover { transform: translateY(-4px); }
+  .card .ico { font-size: 2rem; margin-bottom: 14px; }
+  .card h3 { font-size: 1.25rem; letter-spacing: -.01em; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: .98rem; }
+  .card .more { display: inline-block; margin-top: 14px; font-weight: 500; }
+  .card .more::after { content: " ›"; }
+
+  /* Steps */
+  .steps { counter-reset: s; display: grid; gap: 14px; margin-top: 44px; max-width: 720px; margin-left: auto; margin-right: auto; }
+  .step {
+    counter-increment: s; background: var(--surface); border-radius: 20px; padding: 22px 24px 22px 76px;
+    position: relative; border: 1px solid var(--border);
+  }
+  .step::before {
+    content: counter(s); position: absolute; left: 22px; top: 50%; transform: translateY(-50%);
+    width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: grid; place-items: center; font-weight: 600;
+  }
+  .step h3 { font-size: 1.05rem; margin-bottom: 2px; }
+  .step p { color: var(--muted); font-size: .95rem; }
+
+  /* Video */
+  .video {
+    margin: 44px auto 0; max-width: 820px; aspect-ratio: 16/9; border-radius: 28px; overflow: hidden;
+    box-shadow: var(--shadow); background: #000; position: relative;
+  }
+  .video iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .video .ph {
+    position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #fff; padding: 24px;
+    background: linear-gradient(135deg, #1d1d1f, #0071e3);
+  }
+  .video .ph b { display: block; font-size: 3rem; margin-bottom: 8px; }
+  .video .ph code { background: rgba(255,255,255,.18); padding: 2px 8px; border-radius: 6px; }
+
+  /* Survey */
+  .survey { max-width: 640px; margin: 44px auto 0; background: var(--surface); border-radius: 28px; padding: 34px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+  fieldset { border: 0; margin-bottom: 26px; }
+  legend { font-weight: 600; margin-bottom: 10px; font-size: 1.05rem; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opts label { cursor: pointer; }
+  .opts input { position: absolute; opacity: 0; pointer-events: none; }
+  .opts span {
+    display: inline-block; padding: 9px 18px; border-radius: 980px; background: var(--alt);
+    border: 1px solid var(--border); font-size: .94rem; transition: all .2s;
+  }
+  .opts input:checked + span { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .opts input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.pill { border: 0; cursor: pointer; font: inherit; font-size: 1.02rem; }
+  .result { margin-top: 30px; display: none; }
+  .result.show { display: block; }
+  .result h3 { margin-bottom: 14px; }
+  .bar { margin-bottom: 14px; }
+  .bar .row { display: flex; justify-content: space-between; font-size: .9rem; color: var(--muted); margin-bottom: 4px; }
+  .track { height: 10px; border-radius: 99px; background: var(--alt); overflow: hidden; }
+  .fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width .8s cubic-bezier(.2,.8,.2,1); }
+  .note { color: var(--muted); font-size: .85rem; margin-top: 12px; }
+  .tip { background: var(--alt); border-radius: 16px; padding: 14px 16px; margin-top: 14px; font-size: .95rem; }
+
+  /* Emergency */
+  .emergency {
+    background: linear-gradient(135deg, #ff453a, #ff9f0a); color: #fff; border-radius: 28px;
+    padding: 36px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;
+  }
+  .emergency h3 { font-size: 1.6rem; letter-spacing: -.02em; }
+  .emergency p { opacity: .92; }
+  .emergency a.call { background: #fff; color: #d70015; padding: 14px 30px; border-radius: 980px; font-weight: 700; font-size: 1.3rem; }
+
+  footer { padding: 36px 0; text-align: center; color: var(--muted); font-size: .82rem; border-top: 1px solid var(--border); }
+  footer p { max-width: 640px; margin: 0 auto 6px; }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.show { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .orb { animation: none; } }
+
+  .vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 44px; }
+  .vitem iframe, .vthumb { width: 100%; aspect-ratio: 16/9; border: 0; display: block; border-radius: 22px; box-shadow: var(--shadow); background: #000; }
+  .vthumb { position: relative; padding: 0; overflow: hidden; cursor: pointer; transition: transform .3s; }
+  .vthumb:hover { transform: scale(1.015); }
+  .vthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vthumb .play {
+    position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%;
+    display: grid; place-items: center; color: #fff; font-size: 1.4rem; padding-left: 4px;
+    background: rgba(0,0,0,.45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .vcap { display: flex; justify-content: space-between; align-items: center; padding: 10px 6px 0; font-weight: 500; }
+  .vcap a { font-size: .9rem; }
+  html { scroll-padding-top: 70px; }
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 100; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 200; }
+  .skip:focus { left: 8px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 3px; border-radius: 8px; }
+  .links a { position: relative; padding: 4px 0; }
+  .links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transition: transform .25s; }
+  .links a:hover::after, .links a.active::after { transform: scaleX(1); }
+  .links a.active { color: var(--text); }
+  .totop {
+    position: fixed; right: 24px; bottom: 24px; width: 46px; height: 46px; border-radius: 50%; z-index: 60;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+    font-size: 1.2rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .25s, transform .2s;
+  }
+  .totop.show { opacity: 1; pointer-events: auto; }
+  .totop:hover { transform: translateY(-2px); }
+  kbd {
+    display: inline-block; min-width: 26px; text-align: center; padding: 2px 8px; border-radius: 6px; font: inherit; font-size: .85rem;
+    background: var(--alt); border: 1px solid var(--border); border-bottom-width: 2px; color: var(--text);
+  }
+  .hint { display: none; }
+  .hint button { background: none; border: 0; color: var(--accent); font: inherit; cursor: pointer; }
+  dialog { border: 0; border-radius: 24px; padding: 30px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); max-width: 420px; width: calc(100% - 40px); margin: auto; }
+  dialog::backdrop { background: rgba(0,0,0,.4); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  dialog h3 { margin-bottom: 16px; }
+  dialog ul { list-style: none; display: grid; gap: 10px; margin-bottom: 20px; }
+  dialog li { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); }
+
+  @media (min-width: 1024px) {
+    .wrap { max-width: 1180px; padding: 0 40px; }
+    section { padding: 120px 0; }
+    .hero { padding: 150px 0 110px; }
+    nav { height: 56px; }
+    .links { gap: 34px; }
+    .links a { font-size: .9rem; }
+    .grid { gap: 24px; }
+    .card { padding: 36px; }
+    .steps { max-width: none; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .video { max-width: 980px; }
+    .survey { max-width: 920px; padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 44px; }
+    .survey button.pill, .survey .result { grid-column: 1 / -1; }
+    .survey button.pill { justify-self: start; }
+    .hint { display: block; margin-top: 10px; }
+  }
+
+  @media (max-width: 720px) {
+    section { padding: 64px 0; }
+    #menu { display: block; }
+    .links { position: absolute; top: 52px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--border); display: none; }
+    .links.open { display: flex; }
+    .links a { padding: 14px 22px; font-size: 1rem; }
+    .pill.ghost { margin: 10px 0 0; }
+    .survey { padding: 24px; }
+    .emergency { padding: 26px; }
+  }
 </style>
 </head>
-
 <body>
 
-<nav>
-    <div class="logo">RAY.</div>
-    <div>
-        <a href="#about">About</a>
-        <a href="#work">Work</a>
-        <a href="#contact">Contact</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a class="skip" href="#top">Үндсэн агуулга руу шилжих</a>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#top">🪟 Нээлттэй Цонх</a>
+    <button id="menu" aria-label="Цэс">☰</button>
+    <div class="links" id="links">
+      <a href="#about">Танилцуулга</a>
+      <a href="#guide">Ашиглах заавар</a>
+      <a href="#video">Youtube Бичлэг</a>
+      <a href="#survey">Судалгаа</a>
+      <a href="#resources">Холбоос</a>
     </div>
-</nav>
+  </nav>
+</header>
 
-<div class="hero">
-    <p>HELLO, I'M RAY.</p>
-    <h1>Creative mind.<br>
-    <span>Digital creator.</span></h1>
-    <p>Building ideas into meaningful digital experiences.</p>
-    <a href="#work" class="btn">Explore my work ↗</a>
-</div>
-
-<section id="about">
-    <h2 class="section-title">About Me.</h2>
-    <p class="about">
-        I'm a creative individual passionate about design,
-        technology, and digital creativity. I enjoy exploring
-        new ideas, learning new skills, and creating projects
-        that represent my vision.
-    </p>
-</section>
-
-<section id="work">
-    <h2 class="section-title">Selected Work.</h2>
-
-    <div class="projects">
-        <div class="project">
-            <h3>Project 01</h3>
-            <p>Describe your first project here.</p>
-        </div>
-
-        <div class="project">
-            <h3>Project 02</h3>
-            <p>Describe your second project here.</p>
-        </div>
-
-        <div class="project">
-            <h3>Project 03</h3>
-            <p>Describe your third project here.</p>
-        </div>
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap reveal">
+      <p class="eyebrow">Эрүүл мэндийн мэдээллийн платформ</p>
+      <h1>Нээлттэй Цонх.</h1>
+      <p class="lead">Эрүүл мэндийн найдвартай мэдээлэл, шаардлагатай үед хандах газар, өөрийн төлөвөө шалгах энгийн арга нэг дор.</p>
+      <a href="#guide" class="pill">Хэрхэн ашиглах</a>
+      <a href="#survey" class="pill ghost">Судалгаанд оролцох ›</a>
+      <div class="orb" aria-hidden="true"></div>
     </div>
-</section>
+  </section>
 
-<section id="contact" class="contact">
-    <h2 class="section-title">Let's Connect.</h2>
-    <p>Have a project or an interesting idea?</p>
-    <a href="mailto:your@email.com" class="btn">
-        Contact Me ↗
-    </a>
-</section>
+  <!-- About -->
+  <section id="about" class="alt">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow">Танилцуулга</p>
+        <h2>Эрүүл мэндэд<br>нээлттэй хандъя.</h2>
+        <p class="lead">Бие махбодь болон сэтгэл санааны эрүүл мэндийн талаар ил тод ярьж, зөв мэдээлэл, зөв үйлчилгээнд хүргэх нь бидний зорилго.</p>
+      </div>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="ico">🚑</div>
+          <h3>Яаралтай тусламж</h3>
+          <p>Нэн шаардлагатай үед түргэн тусламжийн 103 дугаар болон үйлчилгээний мэдээлэл.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico">🧠</div>
+          <h3>Сэтгэцийн эрүүл мэнд</h3>
+          <p>Сэтгэл санааны асуудалд мэргэжлийн тусламж авах хаяг, мэдээллийн эх сурвалж.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico">📋</div>
+          <h3>Өөрийгөө шалгах</h3>
+          <p>Нойр, стресс, хөдөлгөөний талаарх богино судалгаагаар өдөр тутмын хэвшлээ харна.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section id="guide">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow">Ашиглах заавар</p>
+        <h2>4 алхамаар<br>энгийн.</h2>
+        <p class="lead">Сайтыг ашиглахад тусгай бүртгэл шаардлагагүй.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Мэдээллээ уншина</h3><p>"Танилцуулга" хэсгээс сайтын чиглэл, боломжуудтай танилцана.</p></div>
+        <div class="step reveal"><h3>Бичлэгүүдийг үзнэ</h3><p>"Youtube Бичлэг" хэсгээс эрүүл мэндийн бичлэгүүдийг үзнэ.</p></div>
+        <div class="step reveal"><h3>Судалгаанд оролцоно</h3><p>4 асуултад хариулаад нэгдсэн дүнтэй танилцана. Нэр, дугаар асуухгүй.</p></div>
+        <div class="step reveal"><h3>Шаардлагатай үед холбогдоно</h3><p>"Холбоос" хэсгээс 103 болон Сэтгэцийн эрүүл мэндийн төвийн сайтад шилжинэ.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video -->
+  <section id="video" class="alt">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow">Youtube Бичлэг</p>
+        <h2>Үзээд ойлго.</h2>
+        <p class="lead">Эрүүл мэндийн талаарх бичлэгүүд. Дарж тоглуулна уу.</p>
+      </div>
+      <div class="vgrid" id="vgrid"></div>
+    </div>
+  </section>
+
+  <!-- Survey -->
+  <section id="survey">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow">Жижиг судалгаа</p>
+        <h2>Таны өдөр<br>хэр байна?</h2>
+        <p class="lead">Дөрвөн богино асуулт. Хариулт нэргүй бөгөөд зөвхөн таны төхөөрөмж дээр хадгалагдана.</p>
+      </div>
+
+      <form class="survey reveal" id="survey-form">
+        <fieldset>
+          <legend>1. Сүүлийн долоо хоногт өдөрт дунджаар хэдэн цаг унтсан бэ?</legend>
+          <div class="opts" data-q="sleep">
+            <label><input type="radio" name="sleep" value="Хоёр хүртэл" required><span>&lt; 5 цаг</span></label>
+            <label><input type="radio" name="sleep" value="5-6 цаг"><span>5–6 цаг</span></label>
+            <label><input type="radio" name="sleep" value="7-8 цаг"><span>7–8 цаг</span></label>
+            <label><input type="radio" name="sleep" value="9+ цаг"><span>9+ цаг</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>2. Стрессийн түвшин хэр байна?</legend>
+          <div class="opts">
+            <label><input type="radio" name="stress" value="Бага" required><span>Бага</span></label>
+            <label><input type="radio" name="stress" value="Дунд"><span>Дунд</span></label>
+            <label><input type="radio" name="stress" value="Өндөр"><span>Өндөр</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>3. Долоо хоногт хэд хоног биеийн хөдөлгөөн хийдэг вэ?</legend>
+          <div class="opts">
+            <label><input type="radio" name="move" value="0-1 өдөр" required><span>0–1</span></label>
+            <label><input type="radio" name="move" value="2-3 өдөр"><span>2–3</span></label>
+            <label><input type="radio" name="move" value="4+ өдөр"><span>4+</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>4. Шаардлагатай үед эмчид хандахаас хойш тавьдаг уу?</legend>
+          <div class="opts">
+            <label><input type="radio" name="delay" value="Үгүй" required><span>Үгүй</span></label>
+            <label><input type="radio" name="delay" value="Заримдаа"><span>Заримдаа</span></label>
+            <label><input type="radio" name="delay" value="Ихэвчлэн"><span>Ихэвчлэн</span></label>
+          </div>
+        </fieldset>
+        <button type="submit" class="pill">Илгээх</button>
+
+        <div class="result" id="result" aria-live="polite">
+          <h3>Баярлалаа! Энэ төхөөрөмж дээрх дүн:</h3>
+          <div id="bars"></div>
+          <div class="tip" id="tip"></div>
+          <p class="note">Энэ судалгаа оношлогоо биш, зөвхөн мэдээллийн зорилготой. Санаа зовоосон шинж тэмдэг байвал эмчид хандаарай.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section id="resources" class="alt">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow">Холбоос</p>
+        <h2>Тусламж<br>хэрэгтэй үед.</h2>
+      </div>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="ico">🚑</div>
+          <h3>103 – Түргэн тусламж</h3>
+          <p>Улаанбаатар хотын түргэн тусламжийн албаны албан ёсны сайт.</p>
+          <a class="more" href="https://www.103.ub.gov.mn/" target="_blank" rel="noopener">103.ub.gov.mn</a>
+        </div>
+        <div class="card reveal">
+          <div class="ico">🧠</div>
+          <h3>Сэтгэцийн эрүүл мэндийн үндэсний төв</h3>
+          <p>Сэтгэцийн эрүүл мэндийн мэдээлэл, үйлчилгээний албан ёсны сайт.</p>
+          <a class="more" href="https://ncmh.gov.mn/" target="_blank" rel="noopener">ncmh.gov.mn</a>
+        </div>
+      </div>
+      <div class="emergency reveal" style="margin-top:22px">
+        <div>
+          <h3>Амь насанд аюултай нөхцөл байна уу?</h3>
+          <p>Яаралтай түргэн тусламж дуудна уу.</p>
+        </div>
+        <a class="call" href="tel:103">📞 103</a>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
-    © 2026 Ray. All rights reserved.
+  <div class="wrap">
+    <p>© <span id="year"></span> Нээлттэй Цонх. Энэ сайтын мэдээлэл нь ерөнхий мэдээллийн шинжтэй бөгөөд эмчийн зөвлөгөөг орлохгүй.</p>
+  </div>
+  <div class="wrap hint">
+    <p>Гарын товчлол: <kbd>1</kbd>–<kbd>5</kbd> хэсэг рүү шилжих · <button type="button" id="help-open"><kbd>?</kbd> бүгдийг харах</button></p>
+  </div>
 </footer>
 
+<button class="totop" id="totop" aria-label="Дээш буцах">↑</button>
+
+<dialog id="help">
+  <h3>Гарын товчлол</h3>
+  <ul>
+    <li><span>Танилцуулга</span><kbd>1</kbd></li>
+    <li><span>Ашиглах заавар</span><kbd>2</kbd></li>
+    <li><span>Youtube Бичлэг</span><kbd>3</kbd></li>
+    <li><span>Судалгаа</span><kbd>4</kbd></li>
+    <li><span>Холбоос</span><kbd>5</kbd></li>
+    <li><span>Дээд хэсэг</span><kbd>T</kbd></li>
+    <li><span>Энэ цонх</span><kbd>?</kbd></li>
+    <li><span>Хаах</span><kbd>Esc</kbd></li>
+  </ul>
+  <button type="button" class="pill" id="help-close" style="border:0;cursor:pointer;font:inherit">Ойлголоо</button>
+</dialog>
+
+<script>
+  /* ===== YouTube бичлэгүүд: шинээр нэмэх бол энд ID-г нэмнэ ===== */
+  // https://youtu.be/XXXXXXXXXXX  ->  ID = "XXXXXXXXXXX"
+  const VIDEOS = [
+    { id: 'hway-Vk7La0' },
+    { id: '06E26Uvr18I' },
+    { id: 'l2NSSHjOXXw' },
+    { id: 'K0ejEgyejPo' }
+  ];
+
+  const vgrid = document.getElementById('vgrid');
+  VIDEOS.forEach((v, i) => {
+    const item = document.createElement('div');
+    item.className = 'vitem reveal';
+    const thumb = document.createElement('button');
+    thumb.type = 'button';
+    thumb.className = 'vthumb';
+    thumb.setAttribute('aria-label', 'Бичлэг ' + (i + 1) + ' тоглуулах');
+    thumb.innerHTML = '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span>';
+    thumb.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '?autoplay=1&rel=0';
+      f.title = 'Бичлэг ' + (i + 1);
+      f.allow = 'autoplay; accelerometer; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      thumb.replaceWith(f);
+    });
+    const cap = document.createElement('div');
+    cap.className = 'vcap';
+    cap.innerHTML = '<span>Бичлэг ' + (i + 1) + '</span><a href="https://youtu.be/' + encodeURIComponent(v.id) + '" target="_blank" rel="noopener">YouTube дээр үзэх ›</a>';
+    item.appendChild(thumb);
+    item.appendChild(cap);
+    vgrid.appendChild(item);
+  });
+
+  /* ===== Цэс ===== */
+  const links = document.getElementById('links');
+  document.getElementById('menu').addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  /* ===== Scroll reveal ===== */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ===== Компьютер дээр ашиглахад: прогресс, идэвхтэй цэс, гарын товчлол ===== */
+  const secIds = ['about', 'guide', 'video', 'survey', 'resources'];
+  const navLinks = Array.from(document.querySelectorAll('.links a'));
+  const bar = document.getElementById('progress');
+  const toTop = document.getElementById('totop');
+  const help = document.getElementById('help');
+
+  function onScroll() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? h.scrollTop / max * 100 : 0) + '%';
+    toTop.classList.toggle('show', h.scrollTop > 600);
+    let cur = '';
+    secIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.35) cur = id;
+    });
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.getElementById('help-open').addEventListener('click', () => help.showModal());
+  document.getElementById('help-close').addEventListener('click', () => help.close());
+
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.matches && e.target.matches('input, textarea, select')) return;
+    const n = parseInt(e.key, 10);
+    if (n >= 1 && n <= secIds.length) {
+      document.getElementById(secIds[n - 1]).scrollIntoView({ behavior: 'smooth' });
+    } else if (e.key === 't' || e.key === 'T') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (e.key === '?') {
+      help.open ? help.close() : help.showModal();
+    }
+  });
+
+  /* ===== Судалгаа (хариултыг зөвхөн энэ төхөөрөмжийн localStorage-д хадгална) ===== */
+  const KEY = 'nt_survey_v1';
+  const LABELS = { sleep: 'Нойр', stress: 'Стресс', move: 'Хөдөлгөөн', delay: 'Эмчид хандахаас хойш тавих' };
+  const ORDER = {
+    sleep: ['Хоёр хүртэл', '5-6 цаг', '7-8 цаг', '9+ цаг'],
+    stress: ['Бага', 'Дунд', 'Өндөр'],
+    move: ['0-1 өдөр', '2-3 өдөр', '4+ өдөр'],
+    delay: ['Үгүй', 'Заримдаа', 'Ихэвчлэн']
+  };
+  const DISPLAY = { 'Хоёр хүртэл': '5 цагаас бага' };
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+
+  document.getElementById('survey-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const answer = { sleep: f.get('sleep'), stress: f.get('stress'), move: f.get('move'), delay: f.get('delay') };
+    const all = load(); all.push(answer); save(all);
+    render(all, answer);
+  });
+
+  function render(all, mine) {
+    const bars = document.getElementById('bars');
+    bars.innerHTML = '';
+    Object.keys(ORDER).forEach(q => {
+      const counts = ORDER[q].map(o => all.filter(a => a[q] === o).length);
+      const total = all.length || 1;
+      const topIdx = ORDER[q].indexOf(mine[q]);
+      const pct = Math.round(counts[topIdx] / total * 100);
+      const d = document.createElement('div');
+      d.className = 'bar';
+      d.innerHTML = '<div class="row"><span>' + LABELS[q] + ': ' + (DISPLAY[mine[q]] || mine[q]) +
+        '</span><span>' + pct + '%</span></div><div class="track"><div class="fill"></div></div>';
+      bars.appendChild(d);
+      requestAnimationFrame(() => requestAnimationFrame(() => d.querySelector('.fill').style.width = pct + '%'));
+    });
+
+    const tips = [];
+    if (['Хоёр хүртэл', '5-6 цаг'].includes(mine.sleep)) tips.push('Нойр багатай байна. Тогтмол цагт унтах, унтахын өмнө дэлгэцээс түр хол байхыг оролдоорой.');
+    if (mine.stress === 'Өндөр') tips.push('Стресс өндөр байна. Сэтгэл санааны дарамт удаан үргэлжилбэл мэргэжлийн тусламж авахыг бодоорой (доорх "Холбоос" хэсгийг үзнэ үү).');
+    if (mine.move === '0-1 өдөр') tips.push('Өдөр тутмын богино алхалт ч ашигтай. Бага зэрэг хөдөлгөөнөөс эхлээрэй.');
+    if (mine.delay !== 'Үгүй') tips.push('Эрүүл мэндийн шинж тэмдгийг хойш тавихгүй байх нь чухал. Санаа зовбол эмчид үзүүлээрэй.');
+    document.getElementById('tip').textContent = tips.length ? tips.join(' ') : 'Сайн байна! Одоогийн хэвшлээ үргэлжлүүлээрэй.';
+
+    const r = document.getElementById('result');
+    r.classList.add('show');
+    r.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+</script>
 </body>
 </html>
-
-HTML
