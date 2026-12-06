@@ -179,7 +179,14 @@
   .open-window-btn.is-open .shutter-right { transform: perspective(420px) rotateY(28deg) translateX(2px); }
   .open-window-btn.is-open .window-glow { opacity: 1; transform: scale(1.08); }
   .brand { display: flex; align-items: center; gap: 8px; }
+  .brand { cursor: pointer; font-weight: 600; }
   .brand .open-window-svg { width: 34px; height: 34px; }
+  .brand:hover .open-window-svg, .brand:focus-visible .open-window-svg { transform: scale(1.12); }
+  .brand:hover .open-window-btn.is-open .shutter-left, .brand:focus-visible .open-window-btn.is-open .shutter-left { transform: perspective(420px) rotateY(-44deg) translateX(-5px); }
+  .brand:hover .open-window-btn.is-open .shutter-right, .brand:focus-visible .open-window-btn.is-open .shutter-right { transform: perspective(420px) rotateY(44deg) translateX(5px); }
+  .brand:hover .open-window-btn.is-open .window-glow, .brand:focus-visible .open-window-btn.is-open .window-glow { opacity: 1; transform: scale(1.3); }
+  .brand:hover .open-window-btn:not(.is-open) .shutter-left { transform: perspective(420px) rotateY(58deg) scaleX(.55); }
+  .brand:hover .open-window-btn:not(.is-open) .shutter-right { transform: perspective(420px) rotateY(-58deg) scaleX(.55); }
   .hero .open-window-btn { margin-top: 48px; }
   .vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 44px; }
   .vitem iframe, .vthumb { width: 100%; aspect-ratio: 16/9; border: 0; display: block; border-radius: 22px; box-shadow: var(--shadow); background: #000; }
@@ -225,9 +232,12 @@
     .wrap { max-width: 1180px; padding: 0 40px; }
     section { padding: 120px 0; }
     .hero { padding: 150px 0 110px; }
-    nav { height: 56px; }
+    nav { height: 76px; }
+    html { scroll-padding-top: 90px; }
+    .brand { font-size: 1.2rem; gap: 14px; }
+    .brand .open-window-svg { width: 56px; height: 56px; }
+    .links a { font-size: .98rem; }
     .links { gap: 34px; }
-    .links a { font-size: .9rem; }
     .grid { gap: 24px; }
     .card { padding: 36px; }
     .steps { max-width: none; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -257,7 +267,7 @@
 <a class="skip" href="#top">Үндсэн агуулга руу шилжих</a>
 <header>
   <nav class="wrap">
-    <a class="brand" href="#top" aria-label="Нээлттэй Цонх - нүүр">
+    <a class="brand" href="#top" aria-label="Нээлттэй Цонх - нүүр" title="Нүүр хуудас · лого дээр дарж цонхыг нээх/хаах">
       <span class="open-window-btn is-open" aria-hidden="true">
         <svg class="open-window-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -525,6 +535,10 @@
       btn.setAttribute('aria-expanded', String(isOpen));
     });
   });
+
+  /* Дээд цэсний лого: хулганаар заахад цонх өргөн нээгдэнэ, дарахад хаагдана/нээгдэнэ */
+  const brand = document.querySelector('.brand');
+  brand.addEventListener('click', () => brand.querySelector('.open-window-btn').classList.toggle('is-open'));
 
   /* ===== Цэс ===== */
   const links = document.getElementById('links');
