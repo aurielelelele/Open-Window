@@ -1,4 +1,4 @@
-67
+
 <html lang="mn">
 <head>
 <meta charset="UTF-8">
@@ -79,7 +79,7 @@
   .pill:hover { transform: scale(1.03); filter: brightness(1.08); }
   .pill.ghost { background: transparent; color: var(--accent); margin-left: 8px; }
   .orb {
-    width: 240px; height: 240px; margin: 56px auto 0; border-radius: 50%;
+    width: 15rem; height: 15rem; margin: 3.5rem auto 0; border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, #fff, var(--accent-2) 35%, var(--accent) 80%);
     box-shadow: 0 30px 80px color-mix(in srgb, var(--accent) 40%, transparent);
     animation: float 6s ease-in-out infinite;
@@ -87,7 +87,7 @@
   @keyframes float { 50% { transform: translateY(-14px); } }
 
   /* Cards */
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 44px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16.25rem, 1fr)); gap: 18px; margin-top: 44px; }
   .card {
     background: var(--surface); border-radius: 24px; padding: 30px; box-shadow: var(--shadow);
     transition: transform .3s; border: 1px solid var(--border);
@@ -216,7 +216,7 @@
   }
   #a11y-btn:hover, #a11y-btn[aria-expanded="true"] { background: var(--alt); }
   .a11y-panel {
-    position: absolute; right: 22px; top: calc(100% + 8px); width: min(330px, calc(100vw - 32px)); z-index: 70;
+    position: absolute; right: 22px; top: calc(100% + 8px); width: min(21rem, calc(100vw - 32px)); z-index: 70;
     background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px; box-shadow: var(--shadow);
   }
   .a11y-panel[hidden] { display: none; }
@@ -238,7 +238,30 @@
   .a11y-panel .tiny { color: var(--muted); font-size: .8rem; margin-bottom: 8px; }
   @media (min-width: 1024px) { #a11y-btn { width: 42px; height: 42px; font-size: .95rem; margin-left: 20px; } .a11y-panel { right: 40px; } }
 
-  .vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 44px; }
+  /* ===== Газрын зураг ===== */
+  .map-wrap { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-top: 2.75rem; }
+  @media (min-width: 1024px) { .map-wrap { grid-template-columns: 22rem 1fr; } }
+  .map-side { background: var(--surface); border: 1px solid var(--border); border-radius: 1.5rem; padding: 1.25rem; box-shadow: var(--shadow); display: flex; flex-direction: column; min-width: 0; }
+  .map-form { display: flex; gap: .5rem; margin-bottom: .75rem; }
+  .map-form input { flex: 1; min-width: 0; padding: .7rem .9rem; border-radius: .8rem; border: 1px solid var(--border); background: var(--alt); color: var(--text); font: inherit; }
+  .map-form input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .map-form .pill { padding: .6rem 1.2rem; border: 0; cursor: pointer; font: inherit; }
+  .map-form .pill:disabled { opacity: .55; cursor: wait; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .75rem; }
+  .chip { border: 1px solid var(--border); background: var(--alt); color: var(--text); border-radius: 99px; padding: .4rem .85rem; font: inherit; font-size: .85rem; cursor: pointer; transition: border-color .2s, background .2s; }
+  .chip:hover { border-color: var(--accent); }
+  .map-list { list-style: none; overflow: auto; max-height: 20rem; display: grid; gap: .4rem; margin-top: .5rem; padding-right: 2px; }
+  .map-list button { width: 100%; text-align: left; border: 1px solid var(--border); background: var(--alt); color: var(--text); border-radius: .9rem; padding: .65rem .8rem; font: inherit; cursor: pointer; transition: border-color .2s; }
+  .map-list button:hover { border-color: var(--accent); }
+  .map-list strong { display: block; font-size: .95rem; }
+  .map-list small { color: var(--muted); font-size: .8rem; display: block; margin-top: 2px; }
+  #map-canvas { height: 32rem; border-radius: 1.5rem; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); background: var(--alt); position: relative; z-index: 0; isolation: isolate; }
+  .map-fallback { padding: 2rem; text-align: center; color: var(--muted); }
+  .leaflet-popup-content { color: #1d1d1f; font-family: inherit; }
+  .leaflet-popup-content a { color: #0066cc; }
+  html:not([data-theme="light"]) .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.85) saturate(.8); }
+
+  .vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18.75rem, 1fr)); gap: 24px; margin-top: 44px; }
   .vitem iframe, .vthumb { width: 100%; aspect-ratio: 16/9; border: 0; display: block; border-radius: 22px; box-shadow: var(--shadow); background: #000; }
   .vthumb { position: relative; padding: 0; overflow: hidden; cursor: pointer; transition: transform .3s; }
   .vthumb:hover { transform: scale(1.015); }
@@ -250,6 +273,11 @@
   }
   .vcap { display: flex; justify-content: space-between; align-items: center; padding: 10px 6px 0; font-weight: 500; }
   .vcap a { font-size: .9rem; }
+  /* Үндсэн хэмжээ = дэлгэцийн масштаб × хэрэглэгчийн сонгосон (A− / A+) масштаб */
+  html { font-size: calc(100% * var(--user-scale, 1) * var(--screen-scale, 1)); }
+  @media (min-width: 1024px) { :root { --screen-scale: 1.125; } }
+  @media (min-width: 1440px) { :root { --screen-scale: 1.25; } }
+  @media (min-width: 1920px) { :root { --screen-scale: 1.375; } }
   html { scroll-padding-top: 70px; }
   .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 100; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
   .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 200; }
@@ -279,20 +307,20 @@
   dialog li { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); }
 
   @media (min-width: 1024px) {
-    .wrap { max-width: 1180px; padding: 0 40px; }
-    section { padding: 120px 0; }
-    .hero { padding: 150px 0 110px; }
-    nav { height: 76px; }
-    html { scroll-padding-top: 90px; }
-    .brand { font-size: 1.2rem; gap: 14px; }
-    .brand .open-window-svg { width: 56px; height: 56px; }
+    .wrap { max-width: 73.75rem; padding: 0 2.5rem; }
+    section { padding: 7.5rem 0; }
+    .hero { padding: 9.375rem 0 6.875rem; }
+    nav { height: 4.75rem; }
+    html { scroll-padding-top: 5.625rem; }
+    .brand { font-size: 1.2rem; gap: .875rem; }
+    .brand .open-window-svg { width: 3.5rem; height: 3.5rem; }
     .links a { font-size: .98rem; }
     .links { gap: 34px; }
     .grid { gap: 24px; }
     .card { padding: 36px; }
     .steps { max-width: none; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .video { max-width: 980px; }
-    .survey { max-width: 920px; padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 44px; }
+    .video { max-width: 61.25rem; }
+    .survey { max-width: 57.5rem; padding: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 44px; }
     .survey button.pill, .survey .result { grid-column: 1 / -1; }
     .survey button.pill { justify-self: start; }
     .hint { display: block; margin-top: 10px; }
@@ -315,9 +343,11 @@
     var t = localStorage.getItem('nt_theme');
     if (t === 'light' || t === 'cb') document.documentElement.setAttribute('data-theme', t);
     var s = parseInt(localStorage.getItem('nt_size'), 10);
-    if (s >= 80 && s <= 160) document.documentElement.style.fontSize = s + '%';
+    if (s >= 80 && s <= 160) document.documentElement.style.setProperty('--user-scale', s / 100);
   } catch (e) {}
 </script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -351,6 +381,7 @@
       <a href="#video">Youtube Бичлэг</a>
       <a href="#survey">Судалгаа</a>
       <a href="#resources">Холбоос</a>
+      <a href="#map">Газрын зураг</a>
     </div>
     <div class="nav-tools">
       <button type="button" id="a11y-btn" aria-label="Харагдах байдал ба хандалтын тохиргоо" aria-expanded="false" aria-controls="a11y-panel" title="Харагдах байдал">Aa</button>
@@ -543,6 +574,35 @@
       </div>
     </div>
   </section>
+  <!-- Map -->
+  <section id="map">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow">Газрын зураг</p>
+        <h2>Ойролцоох<br>эмнэлэг, эмийн сан.</h2>
+        <p class="lead">Нэрээр эсвэл төрлөөр хайна уу. Хайлтыг OpenStreetMap-ийн Nominatim үйлчилгээ гүйцэтгэнэ.</p>
+      </div>
+      <div class="map-wrap reveal">
+        <div class="map-side">
+          <form class="map-form" id="map-form" role="search">
+            <input type="search" id="map-q" placeholder="Жишээ: Нэгдүгээр эмнэлэг" aria-label="Газар хайх" autocomplete="off">
+            <button type="submit" class="pill" id="map-go">Хайх</button>
+          </form>
+          <div class="chips">
+            <button type="button" class="chip" data-q="hospital in Ulaanbaatar">🏥 Эмнэлэг</button>
+            <button type="button" class="chip" data-q="pharmacy in Ulaanbaatar">💊 Эмийн сан</button>
+            <button type="button" class="chip" data-q="clinic in Ulaanbaatar">🩺 Клиник</button>
+            <button type="button" class="chip" data-q="dentist in Ulaanbaatar">🦷 Шүдний эмнэлэг</button>
+            <button type="button" class="chip" id="map-locate">📍 Миний байршил</button>
+          </div>
+          <p class="note" id="map-status" role="status" style="margin-top:0">Дээрх товчнуудаас сонгох эсвэл хайх газраа бичнэ үү.</p>
+          <ul class="map-list" id="map-list"></ul>
+        </div>
+        <div id="map-canvas" role="region" aria-label="Газрын зураг"></div>
+      </div>
+      <p class="note center">Хайлт: OpenStreetMap Nominatim · Газрын зураг: © OpenStreetMap contributors. Байршлыг зөвхөн хайлтын бүсийг тодорхойлоход ашиглана.</p>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -550,7 +610,7 @@
     <p>© <span id="year"></span> Нээлттэй Цонх. Энэ сайтын мэдээлэл нь ерөнхий мэдээллийн шинжтэй бөгөөд эмчийн зөвлөгөөг орлохгүй.</p>
   </div>
   <div class="wrap hint">
-    <p>Гарын товчлол: <kbd>1</kbd>–<kbd>5</kbd> хэсэг рүү шилжих · <button type="button" id="help-open"><kbd>?</kbd> бүгдийг харах</button></p>
+    <p>Гарын товчлол: <kbd>1</kbd>–<kbd>6</kbd> хэсэг рүү шилжих · <button type="button" id="help-open"><kbd>?</kbd> бүгдийг харах</button></p>
   </div>
 </footer>
 
@@ -564,6 +624,7 @@
     <li><span>Youtube Бичлэг</span><kbd>3</kbd></li>
     <li><span>Судалгаа</span><kbd>4</kbd></li>
     <li><span>Холбоос</span><kbd>5</kbd></li>
+    <li><span>Газрын зураг</span><kbd>6</kbd></li>
     <li><span>Дээд хэсэг</span><kbd>T</kbd></li>
     <li><span>Энэ цонх</span><kbd>?</kbd></li>
     <li><span>Хаах</span><kbd>Esc</kbd></li>
@@ -614,6 +675,151 @@
     });
   });
 
+  /* ===== Газрын зураг: Leaflet + OpenStreetMap + Nominatim ===== */
+  (function () {
+    const canvas = document.getElementById('map-canvas');
+    if (!canvas) return;
+    if (!window.L) {
+      canvas.innerHTML = '<p class="map-fallback">Газрын зургийг ачаалж чадсангүй. Интернэт холболтоо шалгана уу.</p>';
+      return;
+    }
+
+    const map = L.map(canvas, { scrollWheelZoom: false }).setView([47.9184, 106.9177], 12); // Улаанбаатар
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    // Хуудас гүйлгэхэд саад болохгүйн тулд зургийг дарсны дараа л хулганын дугуйгаар томруулна
+    map.on('click', () => map.scrollWheelZoom.enable());
+    canvas.addEventListener('mouseleave', () => map.scrollWheelZoom.disable());
+
+    const layer = L.layerGroup().addTo(map);
+    const form = document.getElementById('map-form');
+    const input = document.getElementById('map-q');
+    const go = document.getElementById('map-go');
+    const list = document.getElementById('map-list');
+    const status = document.getElementById('map-status');
+
+    let lastRequest = 0;
+    let userMarker = null;
+    let bias = '106.70,48.05,107.20,47.80'; // viewbox: зүүн,дээд,баруун,доод (Улаанбаатар)
+    const cache = new Map();
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    // Nominatim-ийн журам: секундэд 1-ээс илүүгүй хүсэлт, давтан хүсэлтийг кэшлэнэ
+    async function geocode(q) {
+      const key = q + '|' + bias;
+      if (cache.has(key)) return cache.get(key);
+      const wait = 1100 - (Date.now() - lastRequest);
+      if (wait > 0) await sleep(wait);
+      lastRequest = Date.now();
+      const params = new URLSearchParams({
+        q: q, format: 'jsonv2', limit: '10', countrycodes: 'mn', 'accept-language': 'mn', viewbox: bias
+      });
+      const res = await fetch('https://nominatim.openstreetmap.org/search?' + params);
+      if (!res.ok) { const err = new Error('HTTP ' + res.status); err.status = res.status; throw err; }
+      const data = await res.json();
+      cache.set(key, data);
+      return data;
+    }
+
+    function show(results) {
+      layer.clearLayers();
+      list.innerHTML = '';
+      const pts = [];
+      results.forEach(r => {
+        const lat = parseFloat(r.lat), lon = parseFloat(r.lon);
+        if (isNaN(lat) || isNaN(lon)) return;
+        const parts = String(r.display_name || '').split(',');
+        const title = r.name || parts[0] || 'Нэргүй газар';
+        const addr = parts.slice(1).join(',').trim();
+
+        const pop = document.createElement('div');
+        const strong = document.createElement('strong');
+        strong.textContent = title;
+        pop.appendChild(strong);
+        if (addr) {
+          const p = document.createElement('div');
+          p.textContent = addr;
+          p.style.margin = '4px 0';
+          pop.appendChild(p);
+        }
+        const link = document.createElement('a');
+        link.href = 'https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lon + '#map=18/' + lat + '/' + lon;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = 'OpenStreetMap дээр нээх';
+        pop.appendChild(link);
+
+        const marker = L.marker([lat, lon]).bindPopup(pop).addTo(layer);
+        pts.push([lat, lon]);
+
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const t = document.createElement('strong');
+        t.textContent = title;
+        btn.appendChild(t);
+        if (addr) {
+          const s = document.createElement('small');
+          s.textContent = addr;
+          btn.appendChild(s);
+        }
+        btn.addEventListener('click', () => {
+          if (window.innerWidth < 1024) canvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          map.setView([lat, lon], 17);
+          marker.openPopup();
+        });
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+      if (pts.length === 1) map.setView(pts[0], 16);
+      else if (pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 16 });
+      return pts.length;
+    }
+
+    async function run(q) {
+      q = q.trim();
+      if (!q) return;
+      go.disabled = true;
+      status.textContent = 'Хайж байна…';
+      try {
+        const n = show(await geocode(q));
+        status.textContent = n ? n + ' илэрц олдлоо.' : 'Илэрц олдсонгүй. Өөр түлхүүр үгээр оролдоно уу.';
+      } catch (err) {
+        console.error(err);
+        status.textContent = err.status === 429
+          ? 'Хэт олон хүсэлт илгээгдлээ. Түр хүлээгээд дахин оролдоно уу.'
+          : 'Хайлт амжилтгүй боллоо. Интернэт холболтоо шалгана уу.';
+      } finally {
+        go.disabled = false;
+      }
+    }
+
+    form.addEventListener('submit', e => { e.preventDefault(); run(input.value); });
+    document.querySelectorAll('.chip[data-q]').forEach(chip =>
+      chip.addEventListener('click', () => { input.value = chip.dataset.q; run(chip.dataset.q); }));
+
+    document.getElementById('map-locate').addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        status.textContent = 'Таны хөтөч байршил тодорхойлохыг дэмжихгүй байна.';
+        return;
+      }
+      status.textContent = 'Байршил тодорхойлж байна…';
+      navigator.geolocation.getCurrentPosition(pos => {
+        const lat = pos.coords.latitude, lon = pos.coords.longitude;
+        bias = [lon - 0.1, lat + 0.1, lon + 0.1, lat - 0.1].map(n => n.toFixed(4)).join(',');
+        map.setView([lat, lon], 15);
+        if (userMarker) userMarker.remove();
+        userMarker = L.circleMarker([lat, lon], { radius: 8, color: '#ffffff', weight: 3, fillColor: '#0071e3', fillOpacity: 1 })
+          .addTo(map).bindPopup('Таны байршил');
+        status.textContent = 'Байршил олдлоо. Одоо "Эмнэлэг" зэрэг товчийг дарж ойролцоох газруудыг хайна уу.';
+      }, () => {
+        status.textContent = 'Байршлын зөвшөөрөл өгөөгүй эсвэл тодорхойлж чадсангүй.';
+      }, { timeout: 10000 });
+    });
+  })();
+
   /* ===== Харагдах байдал: загвар, үсгийн хэмжээ ===== */
   (function () {
     const root = document.documentElement;
@@ -635,7 +841,7 @@
 
     function apply() {
       root.setAttribute('data-theme', theme);
-      root.style.fontSize = size + '%';
+      root.style.setProperty('--user-scale', size / 100);
       document.querySelectorAll('[data-theme-opt]').forEach(b =>
         b.setAttribute('aria-pressed', String(b.dataset.themeOpt === theme)));
       val.textContent = size + '%';
@@ -681,7 +887,7 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 
   /* ===== Компьютер дээр ашиглахад: прогресс, идэвхтэй цэс, гарын товчлол ===== */
-  const secIds = ['about', 'guide', 'video', 'survey', 'resources'];
+  const secIds = ['about', 'guide', 'video', 'survey', 'resources', 'map'];
   const navLinks = Array.from(document.querySelectorAll('.links a'));
   const bar = document.getElementById('progress');
   const toTop = document.getElementById('totop');
